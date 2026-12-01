@@ -24,4 +24,18 @@ export interface ApiDefinition {
     action: typeof routes['chat.action']
     message: typeof routes['chat.message']
   }
+  channels: {
+    index: typeof routes['channels.index']
+    store: typeof routes['channels.store']
+    leave: typeof routes['channels.leave']
+    destroy: typeof routes['channels.destroy']
+    join: typeof routes['channels.join']
+    invite: typeof routes['channels.invite']
+    revoke: typeof routes['channels.revoke']
+    kick: typeof routes['channels.kick']
+  }
+  messages: {
+    index: typeof routes['messages.index']
+    store: typeof routes['messages.store']
+  }
 }

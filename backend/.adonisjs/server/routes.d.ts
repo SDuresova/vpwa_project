@@ -12,14 +12,28 @@ export type ScannedRoutes = {
     'chat.index': { paramsTuple?: []; params?: {} }
     'chat.action': { paramsTuple?: []; params?: {} }
     'chat.message': { paramsTuple?: []; params?: {} }
+    'channels.index': { paramsTuple?: []; params?: {} }
+    'channels.store': { paramsTuple?: []; params?: {} }
+    'channels.leave': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'messages.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'messages.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.join': { paramsTuple?: []; params?: {} }
+    'channels.invite': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.revoke': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.kick': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   GET: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
     'chat.index': { paramsTuple?: []; params?: {} }
+    'channels.index': { paramsTuple?: []; params?: {} }
+    'messages.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
     'chat.index': { paramsTuple?: []; params?: {} }
+    'channels.index': { paramsTuple?: []; params?: {} }
+    'messages.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
     'auth.new_account.store': { paramsTuple?: []; params?: {} }
@@ -27,9 +41,19 @@ export type ScannedRoutes = {
     'profile.access_tokens.destroy': { paramsTuple?: []; params?: {} }
     'chat.action': { paramsTuple?: []; params?: {} }
     'chat.message': { paramsTuple?: []; params?: {} }
+    'channels.store': { paramsTuple?: []; params?: {} }
+    'channels.leave': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'messages.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.join': { paramsTuple?: []; params?: {} }
+    'channels.invite': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.revoke': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.kick': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PATCH: {
     'profile.profile.update': { paramsTuple?: []; params?: {} }
+  }
+  DELETE: {
+    'channels.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

@@ -56,6 +56,66 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"chat"],[0,"messages"]],
     types: placeholder as Registry['chat.message']['types'],
   },
+  'channels.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/channels',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"]],
+    types: placeholder as Registry['channels.index']['types'],
+  },
+  'channels.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/channels',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"]],
+    types: placeholder as Registry['channels.store']['types'],
+  },
+  'channels.leave': {
+    methods: ["POST"],
+    pattern: '/api/v1/channels/:id/leave',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"],[1,"id"],[0,"leave"]],
+    types: placeholder as Registry['channels.leave']['types'],
+  },
+  'channels.destroy': {
+    methods: ["DELETE"],
+    pattern: '/api/v1/channels/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"],[1,"id"]],
+    types: placeholder as Registry['channels.destroy']['types'],
+  },
+  'messages.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/channels/:id/messages',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"],[1,"id"],[0,"messages"]],
+    types: placeholder as Registry['messages.index']['types'],
+  },
+  'messages.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/channels/:id/messages',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"],[1,"id"],[0,"messages"]],
+    types: placeholder as Registry['messages.store']['types'],
+  },
+  'channels.join': {
+    methods: ["POST"],
+    pattern: '/api/v1/channels/join',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"],[0,"join"]],
+    types: placeholder as Registry['channels.join']['types'],
+  },
+  'channels.invite': {
+    methods: ["POST"],
+    pattern: '/api/v1/channels/:id/invite',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"],[1,"id"],[0,"invite"]],
+    types: placeholder as Registry['channels.invite']['types'],
+  },
+  'channels.revoke': {
+    methods: ["POST"],
+    pattern: '/api/v1/channels/:id/revoke',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"],[1,"id"],[0,"revoke"]],
+    types: placeholder as Registry['channels.revoke']['types'],
+  },
+  'channels.kick': {
+    methods: ["POST"],
+    pattern: '/api/v1/channels/:id/kick',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"],[1,"id"],[0,"kick"]],
+    types: placeholder as Registry['channels.kick']['types'],
+  },
 } as const satisfies Record<string, AdonisEndpoint>
 
 export { routes }

@@ -3,6 +3,7 @@ import router from '@adonisjs/core/services/router'
 import { controllers } from '#generated/controllers'
 const ChatController = () => import('#controllers/chat_controller')
 
+
 router.get('/', () => {
   return { hello: 'world' }
 })
@@ -17,7 +18,7 @@ router
       .prefix('auth')
       .as('auth')
 
-    router
+    router 
       .group(() => {
         router.get('profile', [controllers.Profile, 'show'])
         router.patch('profile', [controllers.Profile, 'update'])
@@ -27,6 +28,7 @@ router
       .as('profile')
       .use(middleware.auth())
 
+    // messages  
     router
       .group(() => {
         router.get('/', [ChatController, 'index'])
@@ -35,5 +37,24 @@ router
       })
       .prefix('chat')
       .use(middleware.auth())
+    
+    // channels 
+    router
+    .group(() => {
+      router.get('/', [controllers.Channels, 'index'])
+      router.post('/', [controllers.Channels, 'store'])
+      router.post('/:id/leave', [controllers.Channels, 'leave'])
+      router.delete('/:id', [controllers.Channels, 'destroy'])
+      router.get('/:id/messages', [controllers.Messages, 'index'])
+      router.post('/:id/messages', [controllers.Messages, 'store'])
+      router.post('/join', [controllers.Channels, 'join'])
+      router.post('/:id/invite', [controllers.Channels, 'invite'])
+      router.post('/:id/revoke', [controllers.Channels, 'revoke'])
+      router.post('/:id/kick', [controllers.Channels, 'kick'])
+    })
+    .prefix('channels')
+    .use(middleware.auth())   // len prihlaseny
+
+
   })
   .prefix('/api/v1')
