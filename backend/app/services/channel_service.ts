@@ -2,7 +2,7 @@ import db from '@adonisjs/lucid/services/db'
 import Channel from '#models/channel'
 import User from '#models/user'
 import { Exception } from '@adonisjs/core/exceptions'
-import { exec } from 'node:child_process'
+import Ws from '#services/ws'
 
 // zmaze kanal, ktody je neaktivny 30 dni
 export async function deleteExpiredChannels() {
@@ -44,8 +44,12 @@ export async function leaveChannel(user: User, channelId: number) {
 
     // ak admina odchadza, kanal sa rusi
     if (channel.adminId === user.id) {
-    await channel.delete()
-    return
+        // zisti memberov pred vymazom
+        const members = await db.from('channel_members').where('channel_id', channel.id).select('user_id')
+        await channel.delete()
+        // upozorni userov, ze kanal zmizol
+        notifyChannelsChanged(members.map((m) => m.user_id))
+        return
     }
 
     // zmazanie usera v spojovacej tabulke (ODCHOD)
@@ -57,10 +61,13 @@ export async function deleteChannel(user: User, channelId: number) {
     const channel = await Channel.findOrFail(channelId) // hladame kanal
 
     if (channel.adminId !== user.id) { 
-    throw new Exception('Len správca môže zrušiť kanál.', { status: 403 })  // ak user neni admin, nepojde
+        throw new Exception('Len správca môže zrušiť kanál.', { status: 403 })  // ak user neni admin, nepojde
     }
 
-    await channel.delete()  // cascade delete v db, zmaze aj clenov
+    const members = await db.from('channel_members').where('channel_id', channel.id).select('user_id')
+    await channel.delete()
+    // upozorni userov, ze kanal zmizol
+    notifyChannelsChanged(members.map((m) => m.user_id))
 }
 
 export async function requireMember(user: User, channelId: number) {
@@ -186,6 +193,7 @@ export async function invite(user: User, channel: Channel, name: string) {
         [channel.id]: { invited: true, invitation_read: false, pinned: true },
     })
 
+    notifyChannelsChanged([invitedUser.id]) // socket notify user
     return { message: `Pozval si @${invitedUser.nickname}.` }
 }
 
@@ -210,6 +218,9 @@ export async function revoke(user: User, channel: Channel, name: string) {
     if(!member) { throw new Exception("Pouzivatel musi byt clen kanalu", {status: 404}) }
 
     await invitedUser.related('channels').detach([channel.id]) // vymazeme clena :P 
+
+    notifyChannelsChanged([invitedUser.id]) // socket notify user
+
     return { message: `Odobral si @${invitedUser.nickname}.` }
 }
 
@@ -265,5 +276,29 @@ export async function kick(user: User, channel: Channel, name: string) {
         return { message: `@${invitedUser.nickname} ma ban (3/3).` }
     }
 
+    notifyChannelsChanged([invitedUser.id]) // socket notify user
+
     return { message: `Hlas zaznamenany (${kick_count}/3).` }
+}
+
+// zoznam clenov kanela
+export async function listMembers(user: User, channelId: number) {
+  const channel = await requireMember(user, channelId)   // nie som clen => 403
+
+  const members = await db
+    .from('users')
+    .join('channel_members', 'users.id', 'channel_members.user_id')   
+    .where('channel_members.channel_id', channel.id)                  
+    .where('channel_members.invited', false)                       
+    .select('users.id', 'users.nickname', 'users.status') 
+
+  // najdi spravcu
+  return members.map((member) => ({ ...member, isAdmin: member.id === channel.adminId }))
+}
+
+// zmenili sa kanaly, refreshers
+function notifyChannelsChanged(userIds: number[]) {
+  for (const id of userIds) {
+    Ws.io.to(`user:${id}`).emit('channels:changed')
+  }
 }

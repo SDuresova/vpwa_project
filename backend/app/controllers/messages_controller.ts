@@ -4,8 +4,9 @@ import { sendMessageValidator } from '#validators/message'
 
 export default class MessagesController {
   // nacitaj spravy 
-  async index({ auth, params }: HttpContext) {
-    return listMessages(auth.getUserOrFail(), Number(params.id))
+  async index({ auth, params, request }: HttpContext) {
+      const before = request.input('before')   // ?before=120 z URL, alebo undefined
+      return listMessages(auth.getUserOrFail(), Number(params.id), before ? Number(before) : undefined)
   }
 
   // odosli spravy

@@ -23,6 +23,7 @@ router
         router.get('profile', [controllers.Profile, 'show'])
         router.patch('profile', [controllers.Profile, 'update'])
         router.post('logout', [controllers.AccessTokens, 'destroy'])
+        router.patch('status', [controllers.Profile, 'status'])
       })
       .prefix('account')
       .as('profile')
@@ -51,6 +52,7 @@ router
       router.post('/:id/invite', [controllers.Channels, 'invite'])
       router.post('/:id/revoke', [controllers.Channels, 'revoke'])
       router.post('/:id/kick', [controllers.Channels, 'kick'])
+      router.get('/:id/members', [controllers.Channels, 'members'])
     })
     .prefix('channels')
     .use(middleware.auth())   // len prihlaseny

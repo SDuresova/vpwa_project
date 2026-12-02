@@ -3,6 +3,8 @@ import User from '#models/user'
 import { publicProfile } from '#services/profile'
 import { fail } from '#services/chat_service'
 import type { HttpContext } from '@adonisjs/core/http'
+import { setStatus } from '#services/user_service'
+import { statusValidator } from '#validators/user'
 
 const validator = vine.create({
   firstName: vine.string().trim().minLength(1).maxLength(64),
@@ -30,5 +32,11 @@ export default class ProfileController {
       throw error
     }
     return publicProfile(user)
+  }
+
+  // PATCH /account/status
+  async status({ auth, request }: HttpContext) {
+    const { status } = await request.validateUsing(statusValidator)
+    return setStatus(auth.getUserOrFail(), status)
   }
 }

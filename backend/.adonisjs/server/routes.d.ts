@@ -9,6 +9,7 @@ export type ScannedRoutes = {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
     'profile.profile.update': { paramsTuple?: []; params?: {} }
     'profile.access_tokens.destroy': { paramsTuple?: []; params?: {} }
+    'profile.profile.status': { paramsTuple?: []; params?: {} }
     'chat.index': { paramsTuple?: []; params?: {} }
     'chat.action': { paramsTuple?: []; params?: {} }
     'chat.message': { paramsTuple?: []; params?: {} }
@@ -22,18 +23,21 @@ export type ScannedRoutes = {
     'channels.invite': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'channels.revoke': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'channels.kick': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.members': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   GET: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
     'chat.index': { paramsTuple?: []; params?: {} }
     'channels.index': { paramsTuple?: []; params?: {} }
     'messages.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.members': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
     'chat.index': { paramsTuple?: []; params?: {} }
     'channels.index': { paramsTuple?: []; params?: {} }
     'messages.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'channels.members': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
     'auth.new_account.store': { paramsTuple?: []; params?: {} }
@@ -51,6 +55,7 @@ export type ScannedRoutes = {
   }
   PATCH: {
     'profile.profile.update': { paramsTuple?: []; params?: {} }
+    'profile.profile.status': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'channels.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

@@ -38,6 +38,12 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"logout"]],
     types: placeholder as Registry['profile.access_tokens.destroy']['types'],
   },
+  'profile.profile.status': {
+    methods: ["PATCH"],
+    pattern: '/api/v1/account/status',
+    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"status"]],
+    types: placeholder as Registry['profile.profile.status']['types'],
+  },
   'chat.index': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/chat',
@@ -115,6 +121,12 @@ const routes = {
     pattern: '/api/v1/channels/:id/kick',
     tokens: [[0,"api"],[0,"v1"],[0,"channels"],[1,"id"],[0,"kick"]],
     types: placeholder as Registry['channels.kick']['types'],
+  },
+  'channels.members': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/channels/:id/members',
+    tokens: [[0,"api"],[0,"v1"],[0,"channels"],[1,"id"],[0,"members"]],
+    types: placeholder as Registry['channels.members']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 

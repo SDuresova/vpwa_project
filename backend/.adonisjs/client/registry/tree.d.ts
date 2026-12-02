@@ -14,6 +14,7 @@ export interface ApiDefinition {
     profile: {
       show: typeof routes['profile.profile.show']
       update: typeof routes['profile.profile.update']
+      status: typeof routes['profile.profile.status']
     }
     accessTokens: {
       destroy: typeof routes['profile.access_tokens.destroy']
@@ -33,6 +34,7 @@ export interface ApiDefinition {
     invite: typeof routes['channels.invite']
     revoke: typeof routes['channels.revoke']
     kick: typeof routes['channels.kick']
+    members: typeof routes['channels.members']
   }
   messages: {
     index: typeof routes['messages.index']

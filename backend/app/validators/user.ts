@@ -25,3 +25,8 @@ export const loginValidator = vine.create({
   nickname: vine.string().trim(),
   password: vine.string(),
 })
+
+
+export const statusValidator = vine.create({
+  status: vine.enum(['online', 'dnd', 'offline']),
+})

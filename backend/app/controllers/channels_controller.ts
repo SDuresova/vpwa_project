@@ -1,5 +1,5 @@
 import type { HttpContext } from '@adonisjs/core/http'
-import { listChannels, deleteExpiredChannels, createChannel, deleteChannel, leaveChannel, joinChannel, invite, revoke, kick } from '#services/channel_service'
+import { listChannels, deleteExpiredChannels, createChannel, deleteChannel, leaveChannel, joinChannel, invite, revoke, kick, listMembers } from '#services/channel_service'
 import { createChannelValidator } from '#validators/channel'
 import { joinChannelValidator } from '#validators/join'
 import { inviteValidator } from '#validators/invite'
@@ -47,15 +47,20 @@ export default class ChannelsController {
 
     // POST /channels/:id/revoke => /revoke nickName
     async revoke({ auth, request, params }: HttpContext) {
-    const { name } = await request.validateUsing(inviteValidator)   // nick z body
-    const channel = await Channel.findOrFail(Number(params.id))     // kanál z URL, inak 404
-    return revoke(auth.getUserOrFail(), channel, name)
+        const { name } = await request.validateUsing(inviteValidator)   // nick z body
+        const channel = await Channel.findOrFail(Number(params.id))     // kanál z URL, inak 404
+        return revoke(auth.getUserOrFail(), channel, name)
     }
 
     // POST /channels/:id/kick => /kick nickName
     async kick({ auth, request, params }: HttpContext) {
-    const { name } = await request.validateUsing(inviteValidator)
-    const channel = await Channel.findOrFail(Number(params.id))
-    return kick(auth.getUserOrFail(), channel, name)
+        const { name } = await request.validateUsing(inviteValidator)
+        const channel = await Channel.findOrFail(Number(params.id))
+        return kick(auth.getUserOrFail(), channel, name)
+    }
+
+    // GET /channels/:id/members => /list
+    async members({ auth, params }: HttpContext) {
+        return listMembers(auth.getUserOrFail(), Number(params.id))
     }
 }
