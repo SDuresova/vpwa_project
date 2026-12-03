@@ -32,7 +32,7 @@ export default class User extends compose(UserSchema, withAuthFinder(hash, { uid
   // spojovacia tabulka channel_members
   @manyToMany(() => Channel, {
     pivotTable: 'channel_members',
-    pivotColumns: ['invited'],   // pozvanka
+    pivotColumns: ['invited', 'invitation_read', 'pinned'],   // pozvanka
   })
   declare channels: ManyToMany<typeof Channel>
 }

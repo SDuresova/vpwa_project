@@ -77,6 +77,7 @@ import { useRouter } from 'vue-router'
 import { useAuth } from '@/states/auth'
 import { refreshChat, resetChat } from '@/states/chat'
 import { useChannels } from '@/states/channels'
+import { connectSocket } from '@/services/socket'
 const { login } = useAuth()
 
 const router = useRouter()

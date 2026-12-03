@@ -44,6 +44,12 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"status"]],
     types: placeholder as Registry['profile.profile.status']['types'],
   },
+  'profile.profile.users': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/account/users',
+    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"users"]],
+    types: placeholder as Registry['profile.profile.users']['types'],
+  },
   'chat.index': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/chat',

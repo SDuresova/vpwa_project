@@ -15,6 +15,7 @@ export interface ApiDefinition {
       show: typeof routes['profile.profile.show']
       update: typeof routes['profile.profile.update']
       status: typeof routes['profile.profile.status']
+      users: typeof routes['profile.profile.users']
     }
     accessTokens: {
       destroy: typeof routes['profile.access_tokens.destroy']

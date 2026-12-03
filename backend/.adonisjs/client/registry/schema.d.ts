@@ -86,6 +86,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['status']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'profile.profile.users': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/account/users'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['users']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['users']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['users']>>>
+    }
+  }
   'chat.index': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/chat'

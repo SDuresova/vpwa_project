@@ -21,12 +21,25 @@ export async function listChannels(user: User) {
         .orderBy('channel_members.invited', 'desc')   // pozvanky TRUE na vrchu
         .orderBy('channels.name')                     // abeceda order
 
+    // clenovia vsetkych mojich kanalov naraz (frontend potrebuje memberIds)
+    const ids = channels.map((c) => c.id)
+    const members = ids.length
+        ? await db
+            .from('channel_members')
+            .whereIn('channel_id', ids)
+            .where('invited', false)
+            .select('channel_id', 'user_id')
+        : []
+
     return channels.map((channel) => ({
         id: channel.id,
         name: channel.name,
         type: channel.type,
-        isAdmin: channel.adminId === user.id,         // som admin?
-        invited: Boolean(channel.$extras.pivot_invited), // hodnota z channel_members
+        adminId: channel.adminId,                                       // id admina, frontend si porovna sam
+        invited: Boolean(channel.$extras.pivot_invited),                // hodnota z channel_members
+        invitationRead: Boolean(channel.$extras.pivot_invitation_read), // videl uz pozvanku?
+        pinned: Boolean(channel.$extras.pivot_pinned),                  // pripnuty navrch?
+        memberIds: members.filter((m) => m.channel_id === channel.id).map((m) => m.user_id), // clenovia tohto kanala
     }))
 }
 

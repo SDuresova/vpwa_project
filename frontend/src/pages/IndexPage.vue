@@ -174,6 +174,7 @@ import { useDrafts } from '@/states/drafts'
 import { commandDefinitions as definitions } from '@/commands/definitions'
 import { argumentLabel } from '@/commands/parser'
 import { executeCommand } from '@/commands/execute'
+import { loadMessages } from '@/states/chat'
 import type { Message } from '@/types/message'
 
 interface Suggestion {
@@ -213,6 +214,11 @@ const pendingDelete = computed(() =>
     : channels.getById(pendingDeleteId.value)
 )
 const activeChannel = computed(() => channels.getByName(channelName.value))
+watch(
+  () => activeChannel.value?.id,
+  (id) => { if (id && channels.isJoined(id)) loadMessages(id) },
+  { immediate: true },
+)
 const canSend = computed(
   () => !!activeChannel.value && channels.isJoined(activeChannel.value.id)
 )

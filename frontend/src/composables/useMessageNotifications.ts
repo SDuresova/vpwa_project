@@ -10,6 +10,12 @@ import type { Message } from '../types/message.ts'
 
 export function useMessageNotifications() {
   const $q = useQuasar()
+
+  // NOVÉ: opytaj sa prehliadaca na povolenie systemovych notifikacii
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission()
+  }
+
   const { profile } = useAuth()
   const channels = useChannels()
   const messages = useMessages()
@@ -57,6 +63,16 @@ export function useMessageNotifications() {
             : message.content,
       }
     ].slice(-3)
+
+    // NOVÉ: systemova notifikacia prehliadaca (vidno ju aj ked appka nie je otvorena)
+    if ('Notification' in window && Notification.permission === 'granted') {
+      const sender = useUsers().getById(message.authorId)?.nickname ?? 'Unknown user'
+      const channel = channels.getById(message.channelId)?.name ?? ''
+      new Notification(`${sender} v #${channel}`, {
+        body: message.content.slice(0, 100),   // cast spravy
+      })
+    }
+
     dismissalTimers.set(message.id, setTimeout(() => dismiss(message.id), 7000))
   }
   const unsubscribe = messages.onIncoming(message =>

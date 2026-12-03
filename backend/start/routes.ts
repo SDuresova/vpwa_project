@@ -24,6 +24,7 @@ router
         router.patch('profile', [controllers.Profile, 'update'])
         router.post('logout', [controllers.AccessTokens, 'destroy'])
         router.patch('status', [controllers.Profile, 'status'])
+        router.get('users', [controllers.Profile, 'users'])
       })
       .prefix('account')
       .as('profile')
